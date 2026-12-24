@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Reyhaneh Arjmandi — 4E Cognition, Philosophy of Mind, AI &amp; VR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic & Focus */
+      --positive: #2b6e52;
+      --warning: #9a5b08;
+      --focus: #1f4e5f;
+
+      /* Derived tints & photographic plate surfaces */
+      --secondary-tint: color-mix(in srgb, var(--secondary) 10%, transparent);
+      --gold-tint: color-mix(in srgb, var(--primary-container) 22%, transparent);
+      --gold-soft: #f5e6c4;
+      --pine-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --brick-tint: color-mix(in srgb, var(--data-4) 12%, transparent);
+      --ink-tint: color-mix(in srgb, var(--on-surface) 5%, transparent);
+      --plate-dark: #0e171f;
+      --plate-dark-mid: #162634;
+      --plate-dark-ink: #f5f2eb;
+      --plate-dark-muted: #9eb0bc;
+      --plate-dark-rule: #2a3e4d;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size:  clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size:  clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size:     clamp(1.0625rem, 1rem + 0.18vw, 1.125rem);
+      --label-size:    clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display-title {
+      font-size: var(--display-size);
+      line-height: 1.05;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    .subhead-title {
+      font-size: var(--subhead-size);
+      line-height: 1.24;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+    .prose strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .prose em {
+      font-style: italic;
+    }
+
+    /* Briefing Dossier Bars & Labels */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip.slate {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-chip.pine {
+      background: var(--pine-tint);
+      color: var(--data-3);
+    }
+
+    /* Top Masthead */
+    .masthead {
+      padding-bottom: var(--space-xl);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .masthead-nav a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: 0.35rem 0.1rem;
+      border-bottom: 1.5px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .masthead-nav a:hover {
+      color: var(--secondary);
+      border-bottom-color: var(--secondary);
+    }
+
+    /* Sections */
+    .editorial-section {
+      padding-top: var(--space-2xl);
+      padding-bottom: var(--space-xl);
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Cards & Callouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      padding: 0.65rem 1.15rem;
+      min-height: 44px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-toggle {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-toggle:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-toggle.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Hero Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .pillar-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .pillar-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .pillar-tile h3 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: var(--space-xs) 0;
+    }
+    .pillar-tile p {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    /* Hero Interactive Visual Plate */
+    .spatial-plate {
+      background: var(--plate-dark);
+      color: var(--plate-dark-ink);
+      border: 1px solid var(--plate-dark-rule);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .spatial-plate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--plate-dark-rule);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--plate-dark-muted);
+    }
+    .spatial-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 370px;
+      height: 370px;
+      background: var(--plate-dark);
+      cursor: crosshair;
+    }
+    .spatial-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .spatial-hud-overlay {
+      position: absolute;
+      left: var(--space-md);
+      bottom: var(--space-md);
+      right: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      pointer-events: none;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--plate-dark-ink);
+    }
+    .hud-chip {
+      background: color-mix(in srgb, var(--plate-dark) 82%, transparent);
+      border: 1px solid var(--plate-dark-rule);
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .spatial-plate-controls {
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .plate-caption {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    /* 4E Foundations Architecture */
+    .four-e-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .four-e-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .svg-diagram-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 360px;
+    }
+    .svg-diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .four-e-inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .inspector-subblock {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+    }
+    .inspector-subblock.gold {
+      border-left-color: var(--data-2);
+    }
+    .inspector-subblock h4 {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-subblock p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    /* Everyday Intuition Vignettes */
+    .vignettes-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      align-items: stretch;
+    }
+    .vignette-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .ball-sim-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      height: 290px;
+      background: var(--plate-dark);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--plate-dark-rule);
+      margin-top: var(--space-md);
+    }
+    .ball-sim-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .sim-telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .telemetry-cell .label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .telemetry-cell .val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Essays Section */
+    .essay-block {
+      padding-top: var(--space-xl);
+      margin-top: var(--space-xl);
+      border-top: var(--card-border);
+    }
+    .essay-block:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .essay-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .essay-grid.reverse {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+    .essay-header {
+      margin-bottom: var(--space-md);
+    }
+    .essay-kicker {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .pull-insight {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary-container);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Essay 01 Interactive Stepper */
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .compare-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .compare-col {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-top: 2px solid var(--data-4);
+    }
+    .compare-col.enactive {
+      border-top-color: var(--data-3);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--data-3);
+    }
+    .compare-col h4 {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Essay 02 VR Simulator */
+    .slider-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .control-field label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .control-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .vr-canvas-wrap {
+      width: 100%;
+      min-height: 280px;
+      height: 280px;
+      background: var(--plate-dark);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--plate-dark-rule);
+      margin-top: var(--space-md);
+    }
+    .vr-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Essay 03 HAI Matrix Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: 0.92rem;
+    }
+    .data-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+    .data-table td.num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+    }
+
+    /* Collaboration Form */
+    .collab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .pathway-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .pathway-item {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+    }
+    .pathway-item:first-child {
+      border-top: var(--section-rule);
+    }
+    .pathway-item h3 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: var(--space-xs) 0;
+    }
+    .pathway-item p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .form-field label {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .form-field select {
+      padding-right: 2rem;
+    }
+    .form-field textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--secondary);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .form-status {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .form-status.visible { display: block; }
+    .form-status.error {
+      background: var(--brick-tint);
+      border-left: 3px solid var(--error);
+      color: var(--error);
+    }
+    .form-status.success {
+      background: var(--pine-tint);
+      border-left: 3px solid var(--positive);
+      color: var(--positive);
+    }
+
+    /* Studio Visual Triptych (Embodied Movement, VR Presence, Human-AI Partnership) */
+    .visual-triptych {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    .triptych-plate {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .triptych-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 200px;
+      background: var(--plate-dark);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .triptych-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .triptych-badge {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--plate-dark-ink);
+      background: var(--plate-dark-mid);
+      border: 1px solid var(--plate-dark-rule);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+      pointer-events: none;
+    }
+    .triptych-caption {
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      border-left: 2px solid var(--primary-container);
+      padding-left: var(--space-sm);
+    }
+    .triptych-caption strong {
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .editorial-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .four-e-grid,
+      .vignettes-layout,
+      .visual-triptych,
+      .essay-grid,
+      .essay-grid.reverse,
+      .collab-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillar-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .inspector-meta-grid,
+      .compare-columns,
+      .slider-group,
+      .sim-telemetry,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .spatial-canvas-wrap {
+        min-height: 290px;
+        height: 290px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">4E Cognition · Philosophy of Mind</span>
+          <span class="dossier-meta">Research Monograph &amp; Interactive Studio</span>
+        </div>
+        <nav class="masthead-nav" aria-label="Primary sections">
+          <a href="#vision">01 Vision</a>
+          <a href="#foundations">02 4E Foundations</a>
+          <a href="#essays">03 Essays &amp; Models</a>
+          <a href="#collaborate">04 Collaborate</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- SECTION 1: IDENTITY & VISION -->
+    <section id="vision" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div>
+          <span class="index-num">RESEARCH IDENTITY · COGNITIVE SCIENCE &amp; PHILOSOPHY OF MIND</span>
+          <h1 id="hero-heading" class="display-title" style="margin-top: var(--space-xs);">Reyhaneh Arjmandi</h1>
+          <p class="standfirst">
+            Bridging 4E Cognition and Philosophy of Mind with the architecture of Artificial Intelligence, Virtual Reality, and Human–AI Interaction.
+          </p>
+
+          <div class="prose" style="margin-top: var(--space-lg);">
+            <p>
+              For over half a century, cognitive science and artificial intelligence shared a quiet Cartesian assumption: that intelligence happens inside an isolated processor, converting passive inputs into abstract symbols before issuing motor commands. That picture breaks down the moment we watch a living body catch a flying ball, navigate a crowded room, or think fluently through a trusted tool.
+            </p>
+            <p>
+              My work investigates the <strong>4E framework—Embodied, Embedded, Enactive, and Extended cognition</strong>—not merely as a philosophical critique of classical cognitivism, but as a generative blueprint for technology. By asking how perception, bodily agency, and environmental affordances co-constitute mind, we gain sharper design principles for situated AI, habitable virtual environments, and low-friction human–machine partnerships.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#foundations" class="btn btn-primary">
+              <i data-lucide="compass" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Explore 4E Foundations
+            </a>
+            <a href="#essays" class="btn btn-secondary">
+              <i data-lucide="book-open" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Read Essays on AI &amp; VR
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Spatial Computing / Enactive Perspective Plate -->
+        <div>
+          <figure style="margin:0;">
+            <div class="spatial-plate">
+              <div class="spatial-plate-top">
+                <span>PLATE 01 · SPATIAL COMPUTING &amp; PERCEPTUAL COUPLING</span>
+                <span id="spatial-mode-badge">ENACTIVE MODE</span>
+              </div>
+              <div id="spatial-canvas-wrap" class="spatial-canvas-wrap" tabindex="0" role="img" aria-label="Interactive 3D spatial computing horizon demonstrating egocentric optic flow and affordance coupling">
+                <canvas id="spatial-canvas"></canvas>
+                <div class="spatial-hud-overlay">
+                  <span class="hud-chip" id="hud-gaze">GAZE VECTOR: (0.00, 0.00)</span>
+                  <span class="hud-chip" id="hud-coupling">COUPLING: ACTIVE OPTIC FLOW</span>
+                </div>
+              </div>
+              <div class="spatial-plate-controls">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                  <button type="button" class="btn-toggle active" id="btn-spatial-enactive" onclick="setSpatialMode('enactive')">
+                    <i data-lucide="eye" aria-hidden="true" style="width:15px;height:15px;"></i>
+                    Enactive Coupling
+                  </button>
+                  <button type="button" class="btn-toggle" id="btn-spatial-static" onclick="setSpatialMode('static')">
+                    <i data-lucide="box" aria-hidden="true" style="width:15px;height:15px;"></i>
+                    Static Frame
+                  </button>
+                </div>
+                <button type="button" class="btn-toggle" onclick="resetSpatialView()">
+                  <i data-lucide="rotate-ccw" aria-hidden="true" style="width:15px;height:15px;"></i>
+                  Recenter
+                </button>
+              </div>
+            </div>
+            <figcaption class="plate-caption">
+              <strong>Interactive Study — Optic Flow &amp; Affordance Rings.</strong> Move across the viewport to shift your egocentric horizon. In <em>Enactive Coupling</em>, spatial cues reorganize dynamically around your exploratory movement; in <em>Static Frame</em>, the world remains detached and flat.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Three Core Pillars -->
+      <div class="pillar-strip reveal">
+        <div class="pillar-tile">
+          <span class="index-num">01 · ARTIFICIAL INTELLIGENCE</span>
+          <h3>Beyond Disembodied Symbols</h3>
+          <p>Why pure statistical token prediction hits an ecological wall—and how sensorimotor loops ground meaning and agency.</p>
+        </div>
+        <div class="pillar-tile">
+          <span class="index-num">02 · VIRTUAL REALITY</span>
+          <h3>Enactive Spatial Worlds</h3>
+          <p>Treating VR not as stereoscopic cinema, but as a responsive perceptual field tuned to bodily expectations and cognitive load.</p>
+        </div>
+        <div class="pillar-tile">
+          <span class="index-num">03 · HUMAN–AI INTERACTION</span>
+          <h3>Ready-to-Hand Partnerships</h3>
+          <p>Replacing rigid prompt-response bottlenecks with calm, context-sensitive systems that extend human fluency in real time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PHILOSOPHICAL FOUNDATIONS OF 4E COGNITION -->
+    <section id="foundations" class="editorial-section" aria-labelledby="foundations-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 02</span>
+          <span class="dossier-meta">Philosophical Foundations · Made Accessible</span>
+        </div>
+        <span class="dossier-meta">Brain · Body · Environment · Artifact</span>
+      </div>
+
+      <div class="section-header">
+        <h2 id="foundations-heading" class="section-title">The Mind Is Not Locked Inside the Skull</h2>
+        <p class="standfirst">
+          Classical cognitive science treated the brain like software sealed inside hardware. 4E Cognition reveals mind as an active, ongoing loop woven across body, environment, and tools.
+        </p>
+      </div>
+
+      <!-- Interactive 4E Conceptual Diagram + Inspector -->
+      <div class="four-e-grid reveal">
+        <div class="svg-diagram-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <span class="index-num">CONCEPTUAL SCHEMATIC · SELECT A DIMENSION</span>
+            <span class="tag-chip slate" id="diagram-focus-chip">ALL FOUR DIMENSIONS</span>
+          </div>
+
+          <div class="four-e-tabs" role="group" aria-label="Select 4E dimension">
+            <button type="button" class="btn-toggle active" data-e="all" onclick="selectFourE('all')">All 4Es</button>
+            <button type="button" class="btn-toggle" data-e="embodied" onclick="selectFourE('embodied')">Embodied</button>
+            <button type="button" class="btn-toggle" data-e="embedded" onclick="selectFourE('embedded')">Embedded</button>
+            <button type="button" class="btn-toggle" data-e="enactive" onclick="selectFourE('enactive')">Enactive</button>
+            <button type="button" class="btn-toggle" data-e="extended" onclick="selectFourE('extended')">Extended</button>
+          </div>
+
+          <!-- Clean Architectural SVG Diagram of 4E Cognition -->
+          <svg id="four-e-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual diagram of Embodied, Embedded, Enactive, and Extended cognitive loops">
+            <defs>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"/>
+              </marker>
+              <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)"/>
+              </marker>
+              <marker id="arrow-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-3)"/>
+              </marker>
+              <marker id="arrow-brick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"/>
+              </marker>
+            </defs>
+
+            <!-- Outer Ecological Horizon -->
+            <rect x="16" y="16" width="608" height="338" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="32" y="40" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" letter-spacing="1.4">ECOLOGICAL &amp; SOCIAL ENVIRONMENT</text>
+
+            <!-- Embedded Zone Ring -->
+            <ellipse id="svg-zone-embedded" cx="320" cy="195" rx="260" ry="132" fill="var(--gold-tint)" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+            <!-- Embodied Brain-Body Core -->
+            <g id="svg-node-embodied">
+              <rect x="74" y="128" width="176" height="134" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="90" y="152" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">01 · EMBODIED</text>
+              <text x="90" y="176" font-family="Source Serif 4, serif" font-size="18" font-weight="600" fill="var(--on-surface)">Living Body</text>
+              <text x="90" y="198" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Morphology, posture,</text>
+              <text x="90" y="215" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">affect &amp; neural dynamics</text>
+              <circle cx="162" cy="240" r="9" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <circle cx="162" cy="240" r="3" fill="var(--secondary)"/>
+            </g>
+
+            <!-- Environment / World Node -->
+            <g id="svg-node-embedded">
+              <rect x="386" y="88" width="190" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2"/>
+              <text x="402" y="112" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">02 · EMBEDDED</text>
+              <text x="402" y="135" font-family="Source Serif 4, serif" font-size="17" font-weight="600" fill="var(--on-surface)">Physical &amp; Social Niche</text>
+              <text x="402" y="156" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Affordances &amp; scaffolding</text>
+            </g>
+
+            <!-- Artifact / Extended Node -->
+            <g id="svg-node-extended">
+              <rect x="386" y="212" width="190" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2"/>
+              <text x="402" y="236" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-4)">04 · EXTENDED</text>
+              <text x="402" y="259" font-family="Source Serif 4, serif" font-size="17" font-weight="600" fill="var(--on-surface)">Tools &amp; Artifacts</text>
+              <text x="402" y="280" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Cane, smartphone, AI loop</text>
+            </g>
+
+            <!-- Enactive Sensorimotor Loop Arrows -->
+            <g id="svg-loop-enactive">
+              <path d="M 250 162 C 305 110, 335 106, 382 122" fill="none" stroke="var(--data-3)" stroke-width="2.5" marker-end="url(#arrow-pine)"/>
+              <path d="M 382 156 C 335 178, 305 178, 254 190" fill="none" stroke="var(--data-3)" stroke-width="2.5" marker-end="url(#arrow-pine)"/>
+              <rect x="272" y="128" width="96" height="24" rx="3" fill="var(--pine-tint)" stroke="var(--data-3)" stroke-width="1"/>
+              <text x="320" y="144" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-3)">03 · ENACTIVE</text>
+            </g>
+
+            <!-- Extended Coupling Loops -->
+            <g id="svg-loop-extended">
+              <path d="M 250 232 C 300 238, 336 244, 382 248" fill="none" stroke="var(--data-4)" stroke-width="2.2" marker-end="url(#arrow-brick)"/>
+              <path d="M 382 276 C 336 286, 296 276, 254 252" fill="none" stroke="var(--data-4)" stroke-width="2.2" marker-end="url(#arrow-brick)"/>
+              <text x="318" y="294" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="500" fill="var(--data-4)">TRANSPARENT COUPLING</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Inspector Panel -->
+        <div class="figure-card four-e-inspector" id="four-e-inspector" aria-live="polite">
+          <div>
+            <span class="index-num" id="inspector-kicker">UNIFIED 4E SYNTHESIS</span>
+            <h3 class="subhead-title" id="inspector-title" style="margin-top: var(--space-xs);">Cognition as a Coupled Brain–Body–World System</h3>
+            <p id="inspector-summary" style="margin: var(--space-sm) 0 0; color: var(--on-surface-variant);">
+              Rather than viewing perception as passive picture-taking and thought as isolated symbol shuffling, 4E Cognition treats mind as an active, environmentally scaffolded process that spans neural dynamics, bodily movement, ecological context, and trusted tools.
+            </p>
+          </div>
+
+          <div class="inspector-meta-grid">
+            <div class="inspector-subblock">
+              <h4>Everyday Intuition</h4>
+              <p id="inspector-example">
+                Navigating a kitchen while cooking: you do not hold a millimeter-accurate 3D CAD model in working memory; your hands, eyes, counter layout, and timers co-organize the task in real time.
+              </p>
+            </div>
+            <div class="inspector-subblock gold">
+              <h4>Contrast With Classical AI</h4>
+              <p id="inspector-contrast">
+                Classical cognitivism assumes a rigid <em>sense → represent → plan → act</em> pipeline. 4E shows that continuous sensorimotor engagement replaces costly internal models whenever possible.
+              </p>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-xs);">
+            <span class="index-num">DESIGN &amp; AI IMPLICATION</span>
+            <p id="inspector-implication" style="margin: var(--space-xs) 0 0; font-size: 0.94rem;">
+              Systems built for humans succeed when they enter this natural loop smoothly—respecting bodily timing, environmental context, and attentional bandwidth rather than forcing everything through detached text prompts.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concrete Everyday Examples: Interactive Ball Simulation + Two Illustrated Vignettes -->
+      <div class="vignettes-layout reveal">
+
+        <!-- Interactive Vignette 1: Catching a Moving Ball -->
+        <div class="figure-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">INTUITION LAB 01 · ENACTIVE SENSORIMOTOR COUPLING</span>
+            <span class="tag-chip pine" id="ball-status-chip">READY TO LAUNCH</span>
+          </div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">How Do You Catch a Moving Ball?</h3>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+            You do not solve differential equations for gravity and air resistance in your head. Instead, you move so the ball’s visual angle rises at a steady rate—canceling optical acceleration through continuous bodily coupling. Test what happens when a mid-flight <strong>Wind Gust</strong> perturbs the trajectory.
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top: var(--space-md);">
+            <button type="button" class="btn-toggle active" id="btn-ball-enactive" onclick="setBallModel('enactive')">
+              Enactive Coupling
+            </button>
+            <button type="button" class="btn-toggle" id="btn-ball-classical" onclick="setBallModel('classical')">
+              Classical Prediction
+            </button>
+            <button type="button" class="btn-toggle" id="btn-ball-wind" onclick="toggleBallWind()">
+              Wind Gust: OFF
+            </button>
+            <button type="button" class="btn btn-primary" style="margin-left:auto;" onclick="launchBallSim()">
+              <i data-lucide="play" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Launch Ball
+            </button>
+          </div>
+
+          <div class="ball-sim-wrap">
+            <canvas id="ball-canvas"></canvas>
+          </div>
+
+          <div class="sim-telemetry">
+            <div class="telemetry-cell">
+              <span class="label">Strategy</span>
+              <span class="val" id="tel-strategy">Optic Flow Lock</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="label">Internal Model Load</span>
+              <span class="val" id="tel-load">Minimal</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="label">Outcome</span>
+              <span class="val" id="tel-outcome">Awaiting Throw</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vignettes 2 & 3: Cane/Smartphone (Extended) + Live Conversation (Social Enaction) -->
+        <div class="vignette-stack">
+          <div class="figure-card">
+            <span class="index-num">INTUITION 02 · EXTENDED COGNITION</span>
+            <h3 class="subhead-title" style="margin-top: var(--space-xs);">The Blind Person’s Cane &amp; The Smartphone</h3>
+            <div style="display:grid; grid-template-columns: 112px minmax(0,1fr); gap: var(--space-md); align-items:center; margin-top: var(--space-sm);">
+              <!-- Architectural SVG Plate: Cane & Smartphone Boundary -->
+              <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%; border-radius:var(--rounded); background:var(--plate-dark);">
+                <line x1="16" y1="88" x2="96" y2="26" stroke="var(--primary-container)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="96" cy="26" r="10" fill="none" stroke="var(--plate-dark-ink)" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <circle cx="96" cy="26" r="3" fill="var(--primary-container)"/>
+                <circle cx="24" cy="82" r="5" fill="var(--plate-dark-ink)"/>
+                <rect x="68" y="64" width="34" height="34" rx="4" fill="var(--plate-dark-mid)" stroke="var(--plate-dark-muted)" stroke-width="1.2"/>
+                <line x1="76" y1="75" x2="94" y2="75" stroke="var(--primary-container)" stroke-width="1.5"/>
+                <line x1="76" y1="83" x2="90" y2="83" stroke="var(--plate-dark-muted)" stroke-width="1.5"/>
+              </svg>
+              <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">
+                When a blind pedestrian walks with a cane, tactile sensation is no longer felt in the palm—it relocates to the <strong>tip of the cane</strong>. Likewise, when a smartphone or field notebook becomes reliably coupled to recall and navigation, the boundary of the cognitive system expands beyond skin and skull.
+              </p>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <span class="index-num">INTUITION 03 · PARTICIPATORY SENSE-MAKING</span>
+            <h3 class="subhead-title" style="margin-top: var(--space-xs);">Social Understanding Through Live Interaction</h3>
+            <div style="display:grid; grid-template-columns: 112px minmax(0,1fr); gap: var(--space-md); align-items:center; margin-top: var(--space-sm);">
+              <!-- Architectural SVG Plate: Coupled Dyad -->
+              <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%; border-radius:var(--rounded); background:var(--plate-dark);">
+                <circle cx="34" cy="55" r="16" fill="none" stroke="var(--plate-dark-ink)" stroke-width="1.6"/>
+                <circle cx="86" cy="55" r="16" fill="none" stroke="var(--primary-container)" stroke-width="1.6"/>
+                <path d="M 48 45 C 58 34, 62 34, 72 45" fill="none" stroke="var(--data-3)" stroke-width="2"/>
+                <path d="M 72 65 C 62 76, 58 76, 48 65" fill="none" stroke="var(--data-3)" stroke-width="2"/>
+                <circle cx="60" cy="55" r="4" fill="var(--plate-dark-ink)"/>
+              </svg>
+              <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">
+                In everyday conversation, we rarely step back to run silent third-person theories about hidden mental states. Meaning emerges <strong>between</strong> participants through shared gaze, postural cadence, and real-time conversational rhythm—what enactivists call <em>participatory sense-making</em>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: NOVEL CAPACITIES & ESSAYS ON AI, VR & HUMAN-AI INTERACTION -->
+    <section id="essays" class="editorial-section" aria-labelledby="essays-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 03</span>
+          <span class="dossier-meta">Essays &amp; Interactive Visual Breakdowns</span>
+        </div>
+        <span class="dossier-meta">AI · Virtual Reality · Human–AI Interaction</span>
+      </div>
+
+      <div class="section-header">
+        <h2 id="essays-heading" class="section-title">New Capacities for Intelligence, Space &amp; Interaction</h2>
+        <p class="standfirst">
+          Three original inquiries examining why disembodied architectures plateau, how virtual worlds earn bodily presence, and what human-centered AI looks like when designed for living minds.
+        </p>
+      </div>
+
+      <!-- Studio-Lit Editorial Visual Triptych -->
+      <div class="visual-triptych reveal" aria-label="Visual studies of embodied movement, VR immersion, and human-AI partnership">
+        <figure class="triptych-plate">
+          <div class="triptych-canvas-wrap">
+            <canvas id="triptych-embodied" aria-label="Atmospheric studio light study of embodied human movement and sensorimotor motion arcs"></canvas>
+            <span class="triptych-badge">Plate 02 · Embodied Movement</span>
+          </div>
+          <figcaption class="triptych-caption">
+            <strong>Kinetic Sensorimotor Coupling.</strong> Meaning and perception emerge through continuous posture, balance, and purposeful bodily trajectory.
+          </figcaption>
+        </figure>
+
+        <figure class="triptych-plate">
+          <div class="triptych-canvas-wrap">
+            <canvas id="triptych-vr" aria-label="Atmospheric light study of virtual reality spatial computing headset silhouette and volumetric horizon planes"></canvas>
+            <span class="triptych-badge">Plate 03 · Spatial Computing</span>
+          </div>
+          <figcaption class="triptych-caption">
+            <strong>Enactive Virtual Presence.</strong> Head-coupled perspective planes turn synthetic geometry into an immediate arena for action.
+          </figcaption>
+        </figure>
+
+        <figure class="triptych-plate">
+          <div class="triptych-canvas-wrap">
+            <canvas id="triptych-hai" aria-label="Atmospheric studio study of human hand reaching toward ambient computational light waves in calm human-AI interaction"></canvas>
+            <span class="triptych-badge">Plate 04 · Human–AI Partnership</span>
+          </div>
+          <figcaption class="triptych-caption">
+            <strong>Calm Cognitive Scaffolding.</strong> Adaptive intelligence enters the user’s ongoing workspace without breaking attentional flow.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- ESSAY 01: WHY DISEMBODIED AI HITS A WALL -->
+      <article class="essay-block reveal" aria-labelledby="essay-1-title">
+        <div class="essay-grid">
+          <div>
+            <div class="essay-header">
+              <div class="essay-kicker">
+                <span class="index-num">ESSAY 01</span>
+                <span class="tag-chip">Embodied &amp; Situated AI</span>
+              </div>
+              <h3 id="essay-1-title" class="section-title">Why Disembodied AI Hits a Wall</h3>
+            </div>
+
+            <div class="prose">
+              <p>
+                Modern foundation models display astonishing linguistic dexterity, yet their competence rests on a brittle foundation: statistical co-occurrence over frozen human artifacts. In philosophical terms, a disembodied language model inherits the classic <strong>symbol grounding problem</strong> in a sleeker statistical guise. Tokens point endlessly to other tokens, never anchored to what J.J. Gibson called <em>affordances</em>—actionable possibilities disclosed to a body that can push, reach, slip, or suffer consequences.
+              </p>
+              <p>
+                Under an enactive account, meaning is not assigned by an external programmer; it is forged through <strong>autopoietic sense-making</strong>. For a biological organism, an edge is sharp because it threatens tissue integrity; a doorway invites passage because it matches shoulder width and stride. Because a disembodied model has no metabolic stakes and no <em>sensorimotor contingencies</em>—no lawful link between self-initiated movement and shifting sensory flow—it can describe physics impeccably while remaining blind to common-sense physical fragility.
+              </p>
+            </div>
+
+            <blockquote class="pull-insight">
+              “A purely symbolic system can memorize every textbook description of resistance without ever knowing what it means for the world to push back.”
+            </blockquote>
+
+            <div class="prose">
+              <p>
+                Closing this gap does not merely mean attaching a camera to a transformer. It requires shifting toward <strong>situated, closed-loop architectures</strong> where perception is actively selected by action, prediction is tested against real-time environmental friction, and intelligence lives in the continuous coupling between agent and world.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Visual Breakdown: Symbolic Pipeline vs. Enactive Loop -->
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="index-num">VISUAL BREAKDOWN 01 · AMBIGUITY RESOLUTION</span>
+              <span class="tag-chip slate" id="e1-scenario-tag">SCENARIO: GLASS DOORWAY</span>
+            </div>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">How Symbolic Prediction Diverges From Sensorimotor Coupling</h4>
+
+            <div class="stepper-controls" style="margin-top: var(--space-md);">
+              <button type="button" class="btn-toggle active" data-step="1" onclick="setEssay1Step(1)">01 · Initial Contact</button>
+              <button type="button" class="btn-toggle" data-step="2" onclick="setEssay1Step(2)">02 · Environmental Friction</button>
+              <button type="button" class="btn-toggle" data-step="3" onclick="setEssay1Step(3)">03 · Resolution</button>
+            </div>
+
+            <!-- Dynamic SVG Schematic -->
+            <svg id="e1-svg" viewBox="0 0 540 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison diagram of disembodied symbolic prediction versus enactive sensorimotor loop" style="width:100%; height:auto; background:var(--background); border:var(--card-border); border-radius:var(--rounded);">
+              <!-- Top Track: Disembodied -->
+              <text x="16" y="26" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-4)">DISEMBODIED SYMBOLIC PIPELINE (OPEN-LOOP)</text>
+              <rect id="e1-box-a1" x="16" y="38" width="142" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="87" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--on-surface)">Static Input Frame</text>
+
+              <line x1="158" y1="60" x2="196" y2="60" stroke="var(--data-4)" stroke-width="1.8"/>
+              <rect id="e1-box-a2" x="196" y="38" width="150" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="271" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--on-surface)">Token Prior Lookup</text>
+
+              <line x1="346" y1="60" x2="384" y2="60" stroke="var(--data-4)" stroke-width="1.8"/>
+              <rect id="e1-box-a3" x="384" y="38" width="140" height="44" rx="4" fill="var(--brick-tint)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text id="e1-text-a3" x="454" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--data-4)">Hallucinated Path</text>
+
+              <!-- Bottom Track: Enactive -->
+              <text x="16" y="114" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-3)">ENACTIVE SENSORIMOTOR LOOP (CLOSED-LOOP)</text>
+              <rect id="e1-box-b1" x="16" y="126" width="142" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <text x="87" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--on-surface)">Micro-Exploratory Move</text>
+
+              <line x1="158" y1="148" x2="196" y2="148" stroke="var(--data-3)" stroke-width="1.8"/>
+              <rect id="e1-box-b2" x="196" y="126" width="150" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <text x="271" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--on-surface)">Parallax &amp; Tactile Cue</text>
+
+              <line x1="346" y1="148" x2="384" y2="148" stroke="var(--data-3)" stroke-width="1.8"/>
+              <rect id="e1-box-b3" x="384" y="126" width="140" height="44" rx="4" fill="var(--pine-tint)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <text id="e1-text-b3" x="454" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--data-3)">Grounded Affordance</text>
+            </svg>
+
+            <div class="compare-columns" aria-live="polite">
+              <div class="compare-col">
+                <h4 style="color:var(--data-4);">Disembodied AI</h4>
+                <p id="e1-disembodied-copy" style="margin:0; font-size:0.9rem;">
+                  Receives a single flattened 2D image of a clean glass wall. Because transparency yields low visual edge contrast, high-probability priors predict “open corridor.”
+                </p>
+              </div>
+              <div class="compare-col enactive">
+                <h4 style="color:var(--data-3);">Enactive Agent</h4>
+                <p id="e1-enactive-copy" style="margin:0; font-size:0.9rem;">
+                  Subtle head translation generates specular glare shifts across the glass plane. Movement itself creates the sensory contrast that reveals the barrier.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ESSAY 02: VR & SPATIAL COMPUTING AS ENACTIVE WORLDS -->
+      <article class="essay-block reveal" aria-labelledby="essay-2-title">
+        <div class="essay-grid reverse">
+
+          <!-- Interactive VR Presence & Cognitive Load Simulator -->
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="index-num">VISUAL BREAKDOWN 02 · SPATIAL PRESENCE LAB</span>
+              <span class="tag-chip" id="vr-state-badge">HABITABLE FLOW</span>
+            </div>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">When Perceptual Coupling Breaks Down in Virtual Space</h4>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+              Adjust visuomotor latency, affordance clarity, and floating HUD density to observe how presence collapses into cognitive friction.
+            </p>
+
+            <div class="vr-canvas-wrap">
+              <canvas id="vr-canvas"></canvas>
+            </div>
+
+            <div class="slider-group">
+              <div class="control-field">
+                <label for="vr-latency">
+                  <span>Latency</span>
+                  <span id="vr-latency-val">8 ms</span>
+                </label>
+                <input type="range" id="vr-latency" min="2" max="60" value="8" oninput="updateVRSim()">
+              </div>
+              <div class="control-field">
+                <label for="vr-affordance">
+                  <span>Affordance Clarity</span>
+                  <span id="vr-affordance-val">85%</span>
+                </label>
+                <input type="range" id="vr-affordance" min="15" max="100" value="85" oninput="updateVRSim()">
+              </div>
+              <div class="control-field">
+                <label for="vr-clutter">
+                  <span>HUD Clutter</span>
+                  <span id="vr-clutter-val">20%</span>
+                </label>
+                <input type="range" id="vr-clutter" min="0" max="100" value="20" oninput="updateVRSim()">
+              </div>
+            </div>
+
+            <div class="sim-telemetry">
+              <div class="telemetry-cell">
+                <span class="label">Bodily Presence</span>
+                <span class="val" id="vr-presence-score">91%</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="label">Cognitive Load</span>
+                <span class="val" id="vr-load-score">22%</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="label">Perceptual Mode</span>
+                <span class="val" id="vr-mode-label">Ready-to-Hand</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="essay-header">
+              <div class="essay-kicker">
+                <span class="index-num">ESSAY 02</span>
+                <span class="tag-chip slate">Virtual Reality &amp; Spatial Computing</span>
+              </div>
+              <h3 id="essay-2-title" class="section-title">Virtual Reality as an Enactive World</h3>
+            </div>
+
+            <div class="prose">
+              <p>
+                Virtual Reality is frequently misdiagnosed as an optical trick—a matter of pixel density, refresh rate, and photorealistic shaders. From a 4E perspective, VR works for a far deeper reason: it hijacks the brain’s <strong>sensorimotor contingencies</strong>. When turning your head shifts the perspective geometry within a tight temporal window, and reaching out produces predictable spatial occlusion, the nervous system accepts the simulated environment as an arena for genuine action.
+              </p>
+              <p>
+                That fragile pact explains why tiny breakdowns feel disproportionately jarring. A 45-millisecond lag between head motion and frame update does not merely look blurry; it violates the bodily expectation linking motor efference to visual feedback, snapping the user out of Heideggerian <em>smooth coping</em> and straight into nausea or detached scrutiny.
+              </p>
+            </div>
+
+            <blockquote class="pull-insight">
+              “A virtual world feels habitable not when it mimics photography, but when its physics and interfaces honor how attention, posture, and reach conserve cognitive effort.”
+            </blockquote>
+
+            <div class="prose">
+              <p>
+                The same lesson applies to spatial computing interfaces. Strapping a wall of floating 2D windows around a user’s field of view ignores human attentional ecology. Designing spatial applications around <strong>action-oriented perception</strong>—placing controls where hands naturally rest, encoding state in peripheral geometry, and keeping working-memory overhead low—transforms VR from a fatiguing spectacle into a calm cognitive habitat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ESSAY 03: HUMAN-AI INTERACTION & NEXT-GEN APPLICATIONS -->
+      <article class="essay-block reveal" aria-labelledby="essay-3-title">
+        <div class="essay-grid">
+          <div>
+            <div class="essay-header">
+              <div class="essay-kicker">
+                <span class="index-num">ESSAY 03</span>
+                <span class="tag-chip pine">Human–AI Interaction</span>
+              </div>
+              <h3 id="essay-3-title" class="section-title">Moving Beyond Static Prompt–Response</h3>
+            </div>
+
+            <div class="prose">
+              <p>
+                Most contemporary AI applications lock users into a remarkably unnatural posture: pause your ongoing task, translate messy embodied intent into a crisp paragraph of text, hit submit, wait, and audit a wall of generated prose. In philosophy of mind terms, the chatbox forces human cognition out of fluent, embedded flow and back into an explicit <strong>Cartesian bottleneck</strong>—a slow, high-load cycle of internal translation.
+              </p>
+              <p>
+                By contrast, 4E-grounded Human–AI Interaction asks what happens when intelligence becomes <strong>situated and ready-to-hand</strong>. Instead of demanding that the user narrate their entire context from scratch, an adaptive partner shares the workspace, perceives timing and attentional cues, surfaces lightweight affordances only at moments of genuine friction, and recedes into the background once fluency resumes.
+              </p>
+            </div>
+
+            <blockquote class="pull-insight">
+              “The finest cognitive tools do not demand your constant conversation; they quietly extend what your mind and hands were already trying to do.”
+            </blockquote>
+
+            <div class="prose">
+              <p>
+                Whether in spatial design studios, clinical decision environments, or assistive interfaces, the next leap in Human–AI Interaction will not come from larger context windows alone. It will come from <strong>lowering representational overhead</strong>—designing adaptive partnerships anchored in human attention, bodily rhythm, and shared ecological context.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Paradigm Matrix & Domain Switcher -->
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="index-num">VISUAL BREAKDOWN 03 · INTERACTION ARCHITECTURE</span>
+              <span class="tag-chip pine" id="hai-domain-badge">SPATIAL &amp; CREATIVE WORK</span>
+            </div>
+            <h4 class="subhead-title" style="margin-top: var(--space-xs);">Static Prompting vs. Situated 4E Partnership</h4>
+
+            <div class="stepper-controls" style="margin-top: var(--space-md);">
+              <button type="button" class="btn-toggle active" data-domain="creative" onclick="setHAIDomain('creative')">Spatial Studio</button>
+              <button type="button" class="btn-toggle" data-domain="clinical" onclick="setHAIDomain('clinical')">High-Stakes Triage</button>
+              <button type="button" class="btn-toggle" data-domain="assistive" onclick="setHAIDomain('assistive')">Assistive Tech</button>
+            </div>
+
+            <div class="aside-box" style="margin-top: var(--space-sm);" aria-live="polite">
+              <span class="index-num" id="hai-context-kicker">CASE: SPATIAL DESIGN &amp; PROTOTYPING</span>
+              <p id="hai-context-summary" style="margin: var(--space-xs) 0 0; font-size:0.94rem;">
+                Instead of pausing sculpture or layout to type “rotate the northern light rig 15 degrees and soften shadow falloff,” a situated partner tracks gaze target and hand gesture, offering a subtle tactile preview directly in space.
+              </p>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Static Prompt–Response</th>
+                  <th>Situated 4E Partnership</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Context Sharing</strong></td>
+                  <td id="hai-r1-a">User must serialize state into text</td>
+                  <td id="hai-r1-b">Shared perceptual workspace</td>
+                </tr>
+                <tr>
+                  <td><strong>Cognitive Load</strong></td>
+                  <td class="num" id="hai-r2-a">High (task-switching penalty)</td>
+                  <td class="num" id="hai-r2-b" style="color:var(--positive); font-weight:600;">Low (continuous flow)</td>
+                </tr>
+                <tr>
+                  <td><strong>Tool Phenomenology</strong></td>
+                  <td id="hai-r3-a">Present-at-hand (demands focus)</td>
+                  <td id="hai-r3-b">Ready-to-hand (transparent)</td>
+                </tr>
+                <tr>
+                  <td><strong>Human Agency</strong></td>
+                  <td id="hai-r4-a">Binary accept / regenerate</td>
+                  <td id="hai-r4-b">Continuous micro-steering</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: COLLABORATIONS & STAYING CONNECTED -->
+    <section id="collaborate" class="editorial-section" aria-labelledby="collab-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 04</span>
+          <span class="dossier-meta">Collaborations · Correspondence · Ongoing Writing</span>
+        </div>
+        <span class="dossier-meta">Open to Interdisciplinary Exchange</span>
+      </div>
+
+      <div class="section-header">
+        <h2 id="collab-heading" class="section-title">Collaborations &amp; Staying Connected</h2>
+        <p class="standfirst">
+          I welcome dialogue with philosophy of mind scholars, cognitive scientists, AI engineers, VR/spatial builders, and interaction designers exploring how embodied theory shapes real systems.
+        </p>
+      </div>
+
+      <div class="collab-grid reveal">
+        <div class="pathway-list">
+          <div class="pathway-item">
+            <span class="index-num">01 · THEORETICAL &amp; INTERDISCIPLINARY RESEARCH</span>
+            <h3>4E Cognition, Enactivism &amp; Philosophy of AI</h3>
+            <p>
+              Co-authoring conceptual frameworks, workshops, and cross-disciplinary critiques connecting dynamical systems, phenomenology, and contemporary machine intelligence.
+            </p>
+          </div>
+          <div class="pathway-item">
+            <span class="index-num">02 · VR PRESENCE &amp; SPATIAL COMPUTING</span>
+            <h3>Enactive Environment &amp; Load-Aware Design</h3>
+            <p>
+              Advisory and empirical conceptual modeling for virtual worlds, spatial interfaces, and perceptual coupling studies focused on bodily presence and cognitive ergonomics.
+            </p>
+          </div>
+          <div class="pathway-item">
+            <span class="index-num">03 · HUMAN–AI INTERACTION &amp; DIALOGUE</span>
+            <h3>Situated Interfaces &amp; Writing Dispatches</h3>
+            <p>
+              Evaluating prototype interaction loops against 4E principles, invited talks, reading groups, and staying connected as new essays and visual studies are published.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Collaboration Brief & Dispatch Form -->
+        <div class="figure-card">
+          <span class="index-num">CORRESPONDENCE &amp; INQUIRY BRIEF</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Start a Conversation With Reyhaneh Arjmandi</h3>
+
+          <form id="collab-form" onsubmit="handleCollabSubmit(event)" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="collab-name">Your Name</label>
+                <input type="text" id="collab-name" name="name" placeholder="Dr. / Alex Rivera">
+              </div>
+              <div class="form-field">
+                <label for="collab-email">Email or Handle</label>
+                <input type="text" id="collab-email" name="email" placeholder="name@domain.org">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="collab-track">Area of Exchange</label>
+              <select id="collab-track" name="track">
+                <option value="4E Cognition & Embodied AI Research">4E Cognition &amp; Embodied AI Research</option>
+                <option value="VR Presence & Spatial Computing Design">VR Presence &amp; Spatial Computing Design</option>
+                <option value="Human-AI Interaction Architecture">Human–AI Interaction Architecture</option>
+                <option value="Essay Feedback & Reading Dispatch">Essay Feedback &amp; Reading Dispatch</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="collab-message">Research Question, Project, or Note</label>
+              <textarea id="collab-message" name="message" placeholder="Share a brief note on what you are exploring, building, or writing about..."></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="send" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Prepare Inquiry Brief
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="copyCollabBrief()">
+                <i data-lucide="copy" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Copy Formatted Note
+              </button>
+            </div>
+
+            <div id="collab-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="editorial-footer">
+      <span>REYHANEH ARJMANDI · COGNITIVE SCIENCE &amp; PHILOSOPHY OF MIND</span>
+      <span>4E COGNITION · ARTIFICIAL INTELLIGENCE · VIRTUAL REALITY · HUMAN–AI INTERACTION</span>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. INITIALIZE ICONS & THEME TOKENS
+    // =========================================================================
+    function getCssToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      initScrollReveal();
+      initSpatialField();
+      initBallSim();
+      renderVisualTriptych();
+      updateVRSim();
+      setEssay1Step(1);
+      setHAIDomain('creative');
+      window.addEventListener('resize', renderVisualTriptych);
+    });
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(function(el) { obs.observe(el); });
+    }
+
+    // =========================================================================
+    // 2. HERO 3D SPATIAL COMPUTING & ENACTIVE COUPLING FIELD (Three.js + 2D fallback)
+    // =========================================================================
+    let spatialMode = 'enactive';
+    let targetGazeX = 0;
+    let targetGazeY = 0;
+    let currentGazeX = 0;
+    let currentGazeY = 0;
+    let spatialAnimId = null;
+
+    function setSpatialMode(mode) {
+      spatialMode = mode;
+      const btnEnactive = document.getElementById('btn-spatial-enactive');
+      const btnStatic = document.getElementById('btn-spatial-static');
+      const badge = document.getElementById('spatial-mode-badge');
+      const coupling = document.getElementById('hud-coupling');
+      if (btnEnactive) btnEnactive.classList.toggle('active', mode === 'enactive');
+      if (btnStatic) btnStatic.classList.toggle('active', mode === 'static');
+      if (badge) badge.textContent = mode === 'enactive' ? 'ENACTIVE MODE' : 'STATIC FRAME';
+      if (coupling) {
+        coupling.textContent = mode === 'enactive'
+          ? 'COUPLING: ACTIVE OPTIC FLOW'
+          : 'COUPLING: DETACHED / FROZEN';
+      }
+      if (mode === 'static') {
+        targetGazeX = 0;
+        targetGazeY = 0;
+      }
+    }
+
+    function resetSpatialView() {
+      targetGazeX = 0;
+      targetGazeY = 0;
+      currentGazeX = 0;
+      currentGazeY = 0;
+      const gazeEl = document.getElementById('hud-gaze');
+      if (gazeEl) gazeEl.textContent = 'GAZE VECTOR: (0.00, 0.00)';
+    }
+
+    function initSpatialField() {
+      const wrap = document.getElementById('spatial-canvas-wrap');
+      const canvas = document.getElementById('spatial-canvas');
+      if (!wrap || !canvas) return;
+
+      wrap.addEventListener('pointermove', function(e) {
+        if (spatialMode !== 'enactive') return;
+        const rect = wrap.getBoundingClientRect();
+        targetGazeX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetGazeY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+
+      wrap.addEventListener('keydown', function(e) {
+        if (spatialMode !== 'enactive') return;
+        if (e.key === 'ArrowLeft') targetGazeX = Math.max(-1, targetGazeX - 0.2);
+        if (e.key === 'ArrowRight') targetGazeX = Math.min(1, targetGazeX + 0.2);
+        if (e.key === 'ArrowUp') targetGazeY = Math.max(-1, targetGazeY - 0.2);
+        if (e.key === 'ArrowDown') targetGazeY = Math.min(1, targetGazeY + 0.2);
+      });
+
+      // Try Three.js WebGL first, cleanly fall back to 2D Canvas if WebGL unavailable
+      let useThree = false;
+      let renderer = null;
+      let scene = null;
+      let camera = null;
+      let ringGroup = null;
+      let gridHelper = null;
+      let particles = null;
+
+      if (typeof THREE !== 'undefined') {
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+          scene = new THREE.Scene();
+          const bgHex = getCssToken('--plate-dark', '#0e171f');
+          scene.background = new THREE.Color(bgHex);
+          scene.fog = new THREE.FogExp2(bgHex, 0.055);
+
+          camera = new THREE.PerspectiveCamera(52, wrap.clientWidth / Math.max(1, wrap.clientHeight), 0.1, 100);
+          camera.position.set(0, 1.8, 6.2);
+
+          const goldHex = getCssToken('--primary-container', '#f2b705');
+          const slateHex = getCssToken('--plate-dark-muted', '#9eb0bc');
+          const pineHex = getCssToken('--data-3', '#2b6e52');
+
+          gridHelper = new THREE.GridHelper(32, 32, goldHex, slateHex);
+          gridHelper.position.y = -1.2;
+          gridHelper.material.opacity = 0.28;
+          gridHelper.material.transparent = true;
+          scene.add(gridHelper);
+
+          ringGroup = new THREE.Group();
+          for (let i = 0; i < 4; i++) {
+            const geom = new THREE.TorusGeometry(0.9 + i * 0.55, 0.018, 12, 72);
+            const mat = new THREE.MeshBasicMaterial({
+              color: i === 1 ? goldHex : (i === 2 ? pineHex : slateHex),
+              transparent: true,
+              opacity: i === 1 ? 0.85 : 0.45
+            });
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.position.z = -i * 1.4;
+            ringGroup.add(mesh);
+          }
+          scene.add(ringGroup);
+
+          const pCount = 140;
+          const pGeom = new THREE.BufferGeometry();
+          const pPos = new Float32Array(pCount * 3);
+          for (let i = 0; i < pCount; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 16;
+            pPos[i * 3 + 1] = Math.random() * 5 - 1;
+            pPos[i * 3 + 2] = (Math.random() - 0.5) * 16;
+          }
+          pGeom.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+          const pMat = new THREE.PointsMaterial({ color: goldHex, size: 0.06, transparent: true, opacity: 0.75 });
+          particles = new THREE.Points(pGeom, pMat);
+          scene.add(particles);
+
+          useThree = true;
+        } catch (err) {
+          useThree = false;
+        }
+      }
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let t = 0;
+
+      function animateSpatial() {
+        t += 0.015;
+        if (spatialMode === 'enactive') {
+          currentGazeX += (targetGazeX - currentGazeX) * 0.08;
+          currentGazeY += (targetGazeY - currentGazeY) * 0.08;
+        } else {
+          currentGazeX += (0 - currentGazeX) * 0.1;
+          currentGazeY += (0 - currentGazeY) * 0.1;
+        }
+
+        const gazeEl = document.getElementById('hud-gaze');
+        if (gazeEl) {
+          gazeEl.textContent = `GAZE VECTOR: (${currentGazeX.toFixed(2)}, ${currentGazeY.toFixed(2)})`;
+        }
+
+        if (useThree && renderer && scene && camera) {
+          if (wrap.clientWidth > 0 && wrap.clientHeight > 0) {
+            renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+            camera.aspect = wrap.clientWidth / wrap.clientHeight;
+            camera.updateProjectionMatrix();
+          }
+          camera.position.x = currentGazeX * 1.45;
+          camera.position.y = 1.8 - currentGazeY * 0.85;
+          camera.lookAt(currentGazeX * 0.6, -currentGazeY * 0.4, -4);
+
+          if (ringGroup) {
+            ringGroup.children.forEach(function(ring, idx) {
+              const offset = spatialMode === 'enactive' ? Math.sin(t + idx) * 0.08 : 0;
+              ring.rotation.x = currentGazeY * 0.25 + offset;
+              ring.rotation.y = currentGazeX * 0.35;
+              ring.position.x = currentGazeX * (0.25 * (idx + 1));
+            });
+          }
+          if (particles && spatialMode === 'enactive' && !prefersReduced) {
+            particles.rotation.y = t * 0.08 + currentGazeX * 0.2;
+          }
+          renderer.render(scene, camera);
+        } else {
+          drawSpatialFallback2D(canvas, wrap, t);
+        }
+
+        if (!prefersReduced) {
+          spatialAnimId = requestAnimationFrame(animateSpatial);
+        }
+      }
+
+      if (spatialAnimId) cancelAnimationFrame(spatialAnimId);
+      animateSpatial();
+    }
+
+    function drawSpatialFallback2D(canvas, wrap, t) {
+      const w = wrap.clientWidth || 480;
+      const h = wrap.clientHeight || 360;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const bg = getCssToken('--plate-dark', '#0e171f');
+      const gold = getCssToken('--primary-container', '#f2b705');
+      const slate = getCssToken('--plate-dark-muted', '#9eb0bc');
+      const pine = getCssToken('--data-3', '#2b6e52');
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const vx = w * 0.5 + currentGazeX * (w * 0.18);
+      const vy = h * 0.44 + currentGazeY * (h * 0.14);
+
+      // Perspective horizon grid
+      ctx.strokeStyle = slate;
+      ctx.globalAlpha = 0.26;
+      ctx.lineWidth = 1;
+      for (let i = -8; i <= 8; i++) {
+        ctx.beginPath();
+        ctx.moveTo(vx, vy);
+        ctx.lineTo(w * 0.5 + i * (w * 0.12), h);
+        ctx.stroke();
+      }
+      for (let r = 1; r <= 6; r++) {
+        const y = vy + Math.pow(r / 6, 1.8) * (h - vy);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // Affordance rings
+      ctx.globalAlpha = 0.85;
+      for (let k = 0; k < 4; k++) {
+        const radius = 34 + k * 28;
+        const ox = vx + currentGazeX * (k * 10);
+        const oy = vy + currentGazeY * (k * 6);
+        ctx.strokeStyle = k === 1 ? gold : (k === 2 ? pine : slate);
+        ctx.lineWidth = k === 1 ? 2 : 1.2;
+        ctx.beginPath();
+        ctx.arc(ox, oy, radius + (spatialMode === 'enactive' ? Math.sin(t + k) * 3 : 0), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // =========================================================================
+    // 3. 4E FOUNDATIONS INTERACTIVE INSPECTOR & SVG HIGHLIGHTING
+    // =========================================================================
+    const fourEData = {
+      all: {
+        chip: `ALL FOUR DIMENSIONS`,
+        kicker: `UNIFIED 4E SYNTHESIS`,
+        title: `Cognition as a Coupled Brain–Body–World System`,
+        summary: `Rather than viewing perception as passive picture-taking and thought as isolated symbol shuffling, 4E Cognition treats mind as an active, environmentally scaffolded process that spans neural dynamics, bodily movement, ecological context, and trusted tools.`,
+        example: `Navigating a kitchen while cooking: you do not hold a millimeter-accurate 3D CAD model in working memory; your hands, eyes, counter layout, and timers co-organize the task in real time.`,
+        contrast: `Classical cognitivism assumes a rigid sense → represent → plan → act pipeline. 4E shows that continuous sensorimotor engagement replaces costly internal models whenever possible.`,
+        implication: `Systems built for humans succeed when they enter this natural loop smoothly—respecting bodily timing, environmental context, and attentional bandwidth rather than forcing everything through detached text prompts.`
+      },
+      embodied: {
+        chip: `01 · EMBODIED COGNITION`,
+        kicker: `DIMENSION 01 · MORPHOLOGY & SENSORIMOTOR BODY`,
+        title: `Thinking Is Shaped by Having This Kind of Body`,
+        summary: `Cognition is not merely housed in a biological body; bodily morphology, posture, hormonal state, and motor capacities actively constrain and enable how concepts, emotions, and spatial judgments are formed.`,
+        example: `Human depth perception relies on inter-ocular distance, neck rotation, and bipedal reach. Abstract metaphors like "grasping an idea" or "feeling weighted down" are rooted in physical sensorimotor life.`,
+        contrast: `Traditional functionalism treats the body as a replaceable input/output peripheral ("hardware" beneath "software"). Embodied cognition shows the hardware co-authors the algorithm.`,
+        implication: `Disembodied AI lacks bodily vulnerability and scale—so concepts like "heavy," "fragile," or "urgent" carry no intrinsic felt stakes without situated grounding.`
+      },
+      embedded: {
+        chip: `02 · EMBEDDED COGNITION`,
+        kicker: `DIMENSION 02 · ECOLOGICAL & SOCIAL SCAFFOLDING`,
+        title: `Offloading Complexity Into the Environment`,
+        summary: `Cognitive agents routinely exploit reliable structure in their physical and social niches rather than storing everything internally. The environment functions as an active partner that reduces internal memory and computation demands.`,
+        example: `Arranging ingredients left-to-right on a counter as you prepare a recipe, or orienting a Tetris piece physically on-screen instead of rotating it mentally in working memory.`,
+        contrast: `Classical models assume every task step must be solved inside the head before acting. Embedded cognition highlights epistemic actions—moving things in the world to make thinking easier.`,
+        implication: `In VR and spatial computing, clear environmental affordances (spatial landmarks, tactile grouping) replace dense menus and dramatically lower user cognitive load.`
+      },
+      enactive: {
+        chip: `03 · ENACTIVE COGNITION`,
+        kicker: `DIMENSION 03 · AUTOPOIESIS & SENSE-MAKING`,
+        title: `Perception Is Something We Do, Not Something That Happens to Us`,
+        summary: `Grounded in Varela, Thompson, Rosch, and O’Regan & Noë, Enactivism argues that an autonomous organism brings forth a world of significance through dynamic sensorimotor coupling and live social coordination.`,
+        example: `Recognising a ceramic cup by turning it in your hands, or understanding a friend’s tone through live conversational cadence and posture rather than silent third-person "mindreading."`,
+        contrast: `Rejects the view of perception as constructing an internal mirror of an independent reality. Seeing is mastery of sensorimotor contingencies—knowing how sensation changes as you move.`,
+        implication: `VR presence hinges on enactive fidelity: if visual feedback lags behind head movement, the brain’s expectation of sensorimotor lawfulness breaks immediately.`
+      },
+      extended: {
+        chip: `04 · EXTENDED COGNITION`,
+        kicker: `DIMENSION 04 · THE EXTENDED MIND`,
+        title: `When Trusted Tools Become Part of the Mind`,
+        summary: `Under Clark & Chalmers’ parity principle, when an external artifact is reliably available, automatically trusted, and tightly coupled to ongoing action, it functions as a literal component of the cognitive process.`,
+        example: `A blind person feels the texture of the curb at the tip of their cane—not in their palm. Likewise, a smartphone calendar or trusted spatial notebook operates as externalized working memory.`,
+        contrast: `Neuro-centrism draws a hard ontological boundary at skin and skull. Extended cognition draws the boundary functionally around the active information-action loop.`,
+        implication: `Next-gen Human–AI tools should aspire to be transparent, ready-to-hand extensions of thought rather than noisy external interlocutors that interrupt concentration.`
+      }
+    };
+
+    function selectFourE(key) {
+      const data = fourEData[key] || fourEData.all;
+      const buttons = document.querySelectorAll('.four-e-tabs .btn-toggle');
+      buttons.forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-e') === key);
+      });
+
+      const chip = document.getElementById('diagram-focus-chip');
+      const kicker = document.getElementById('inspector-kicker');
+      const title = document.getElementById('inspector-title');
+      const summary = document.getElementById('inspector-summary');
+      const example = document.getElementById('inspector-example');
+      const contrast = document.getElementById('inspector-contrast');
+      const implication = document.getElementById('inspector-implication');
+
+      if (chip) chip.textContent = data.chip;
+      if (kicker) kicker.textContent = data.kicker;
+      if (title) title.textContent = data.title;
+      if (summary) summary.textContent = data.summary;
+      if (example) example.textContent = data.example;
+      if (contrast) contrast.textContent = data.contrast;
+      if (implication) implication.textContent = data.implication;
+
+      // Update SVG node opacities to highlight the chosen E
+      const mapIds = {
+        embodied: 'svg-node-embodied',
+        embedded: 'svg-node-embedded',
+        enactive: 'svg-loop-enactive',
+        extended: 'svg-node-extended'
+      };
+      Object.keys(mapIds).forEach(function(k) {
+        const el = document.getElementById(mapIds[k]);
+        if (!el) return;
+        el.style.opacity = (key === 'all' || key === k) ? '1' : '0.28';
+        el.style.transition = 'opacity 220ms ease';
+      });
+      const extLoop = document.getElementById('svg-loop-extended');
+      if (extLoop) {
+        extLoop.style.opacity = (key === 'all' || key === 'extended') ? '1' : '0.28';
+      }
+      const embZone = document.getElementById('svg-zone-embedded');
+      if (embZone) {
+        embZone.style.opacity = (key === 'all' || key === 'embedded') ? '1' : '0.25';
+      }
+    }
+
+    // =========================================================================
+    // 4. INTUITION LAB 01: CATCHING A MOVING BALL SIMULATION
+    // =========================================================================
+    let ballModel = 'enactive';
+    let ballWind = false;
+    let ballAnimId = null;
+    let ballState = {
+      running: false,
+      t: 0,
+      bx: 40,
+      by: 220,
+      vx: 3.1,
+      vy: -5.8,
+      ax: 0,
+      ay: 0.11,
+      agentX: 300,
+      predictedX: 300,
+      frozenComputeTimer: 0,
+      caught: null
+    };
+
+    function setBallModel(model) {
+      ballModel = model;
+      const bEn = document.getElementById('btn-ball-enactive');
+      const bCl = document.getElementById('btn-ball-classical');
+      const strat = document.getElementById('tel-strategy');
+      const load = document.getElementById('tel-load');
+      if (bEn) bEn.classList.toggle('active', model === 'enactive');
+      if (bCl) bCl.classList.toggle('active', model === 'classical');
+      if (strat) strat.textContent = model === 'enactive' ? 'Optic Flow Lock' : 'Parabolic Equation';
+      if (load) load.textContent = model === 'enactive' ? 'Minimal' : 'High (180ms lag)';
+      drawBallFrame();
+    }
+
+    function toggleBallWind() {
+      ballWind = !ballWind;
+      const btn = document.getElementById('btn-ball-wind');
+      if (btn) {
+        btn.classList.toggle('active', ballWind);
+        btn.textContent = ballWind ? 'Wind Gust: ON' : 'Wind Gust: OFF';
+      }
+      drawBallFrame();
+    }
+
+    function launchBallSim() {
+      if (ballAnimId) cancelAnimationFrame(ballAnimId);
+      const canvas = document.getElementById('ball-canvas');
+      const w = canvas ? (canvas.clientWidth || 520) : 520;
+      const h = canvas ? (canvas.clientHeight || 290) : 290;
+
+      // Compute baseline landing spot without wind
+      const startX = 46;
+      const startY = h - 46;
+      const vx = (w - 130) / 95;
+      const vy = -6.0;
+      const g = 0.125;
+      const flightFrames = (2 * Math.abs(vy)) / g;
+      const idealLandX = startX + vx * flightFrames;
+
+      ballState = {
+        running: true,
+        t: 0,
+        bx: startX,
+        by: startY,
+        vx: vx,
+        vy: vy,
+        ax: 0,
+        ay: g,
+        agentX: w * 0.48,
+        predictedX: Math.min(w - 36, idealLandX),
+        frozenComputeTimer: ballModel === 'classical' ? 16 : 0,
+        caught: null
+      };
+
+      const chip = document.getElementById('ball-status-chip');
+      const outcome = document.getElementById('tel-outcome');
+      if (chip) chip.textContent = 'TRAJECTORY ACTIVE';
+      if (outcome) outcome.textContent = 'Tracking…';
+
+      stepBallSim();
+    }
+
+    function stepBallSim() {
+      const canvas = document.getElementById('ball-canvas');
+      if (!canvas) return;
+      const w = canvas.clientWidth || 520;
+      const h = canvas.clientHeight || 290;
+      const groundY = h - 42;
+
+      if (ballState.running) {
+        ballState.t += 1;
+
+        // Mid-flight wind gust perturbation
+        if (ballWind && ballState.t > 28 && ballState.t < 72) {
+          ballState.vx -= 0.038;
+        }
+
+        ballState.vy += ballState.ay;
+        ballState.bx += ballState.vx;
+        ballState.by += ballState.vy;
+
+        if (ballModel === 'enactive') {
+          // Continuous sensorimotor coupling: agent tracks optical angle / projected interception smoothly
+          const desiredX = Math.max(36, Math.min(w - 36, ballState.bx + ballState.vx * 10));
+          ballState.agentX += (desiredX - ballState.agentX) * 0.12;
+        } else {
+          // Classical internal physics model: pauses to compute initial landing spot, then moves rigidly there
+          if (ballState.frozenComputeTimer > 0) {
+            ballState.frozenComputeTimer -= 1;
+          } else {
+            ballState.agentX += (ballState.predictedX - ballState.agentX) * 0.095;
+          }
+        }
+
+        if (ballState.by >= groundY - 8 && ballState.vy > 0) {
+          ballState.by = groundY - 8;
+          ballState.running = false;
+          const dist = Math.abs(ballState.bx - ballState.agentX);
+          ballState.caught = dist <= 28;
+          const chip = document.getElementById('ball-status-chip');
+          const outcome = document.getElementById('tel-outcome');
+          if (chip) chip.textContent = ballState.caught ? 'INTERCEPTED' : 'MISSED TARGET';
+          if (outcome) {
+            outcome.textContent = ballState.caught
+              ? (ballModel === 'enactive' ? 'Caught (Coupled)' : 'Caught (Static)')
+              : 'Missed (Gust Drift)';
+          }
+        }
+      }
+
+      drawBallFrame();
+      if (ballState.running) {
+        ballAnimId = requestAnimationFrame(stepBallSim);
+      }
+    }
+
+    function initBallSim() {
+      const canvas = document.getElementById('ball-canvas');
+      if (!canvas) return;
+      const w = canvas.clientWidth || 520;
+      const h = canvas.clientHeight || 290;
+      ballState.bx = 46;
+      ballState.by = h - 50;
+      ballState.agentX = w * 0.56;
+      drawBallFrame();
+    }
+
+    function drawBallFrame() {
+      const canvas = document.getElementById('ball-canvas');
+      if (!canvas) return;
+      const w = canvas.clientWidth || 520;
+      const h = canvas.clientHeight || 290;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const bg = getCssToken('--plate-dark', '#0e171f');
+      const ink = getCssToken('--plate-dark-ink', '#f5f2eb');
+      const muted = getCssToken('--plate-dark-muted', '#9eb0bc');
+      const gold = getCssToken('--primary-container', '#f2b705');
+      const pine = getCssToken('--data-3', '#2b6e52');
+      const brick = getCssToken('--data-4', '#b84a39');
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const groundY = h - 42;
+      ctx.strokeStyle = muted;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(20, groundY);
+      ctx.lineTo(w - 20, groundY);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Wind indicators
+      if (ballWind) {
+        ctx.strokeStyle = gold;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 3; i++) {
+          const y = 65 + i * 32;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.72, y);
+          ctx.lineTo(w * 0.52, y);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = gold;
+        ctx.font = '600 11px "Geist Mono", monospace';
+        ctx.fillText('← MID-FLIGHT WIND GUST', w * 0.52, 48);
+      }
+
+      // Draw Classical predicted target marker if classical mode
+      if (ballModel === 'classical') {
+        ctx.strokeStyle = brick;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(ballState.predictedX, 40);
+        ctx.lineTo(ballState.predictedX, groundY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = brick;
+        ctx.font = '500 10px "Geist Mono", monospace';
+        ctx.fillText('INITIAL PREDICTION', Math.max(20, ballState.predictedX - 52), 32);
+      } else {
+        // Draw Enactive Gaze / Optic Flow Ray from agent to ball
+        ctx.strokeStyle = pine;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ballState.agentX, groundY - 22);
+        ctx.lineTo(ballState.bx, ballState.by);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Draw Agent
+      const agentColor = ballModel === 'enactive' ? pine : brick;
+      ctx.fillStyle = agentColor;
+      ctx.fillRect(ballState.agentX - 18, groundY - 14, 36, 14);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(ballState.agentX - 18, groundY - 14, 36, 14);
+
+      ctx.fillStyle = ink;
+      ctx.font = '500 10px "Geist Mono", monospace';
+      ctx.fillText(ballModel === 'enactive' ? 'COUPLED AGENT' : 'PLANNER AGENT', Math.max(16, ballState.agentX - 40), groundY + 18);
+
+      // Draw Ball
+      ctx.fillStyle = gold;
+      ctx.beginPath();
+      ctx.arc(ballState.bx, ballState.by, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // =========================================================================
+    // 5. ESSAY 01 INTERACTIVE STEPPER
+    // =========================================================================
+    const essay1Steps = {
+      1: {
+        a3: `Ambiguous Input`,
+        b3: `Active Sampling`,
+        dis: `Receives a single flattened 2D image of a clean glass wall. Because transparency yields low visual edge contrast, statistical priors predict an “open corridor.”`,
+        ena: `Rather than waiting on one static frame, the situated agent shifts head position slightly—inducing motion parallax and surface specular cues.`
+      },
+      2: {
+        a3: `Prediction Mismatch`,
+        b3: `Invariant Detected`,
+        dis: `Commits to forward velocity based on token/vision probability. Without continuous bodily feedback, subtle reflection shifts go uninterpreted until collision.`,
+        ena: `The lawful covariance between self-motion and shifting light patterns exposes a solid plane—meaning is forged directly inside the sensorimotor loop.`
+      },
+      3: {
+        a3: `Hallucinated Path`,
+        b3: `Grounded Affordance`,
+        dis: `Must trigger a costly exception handler or external patch. Symbol processing lacks intrinsic awareness of physical fragility or stakes.`,
+        ena: `Path adjusts seamlessly around the barrier before contact. The wall is immediately perceived as “non-walk-through-able” without heavy symbolic inference.`
+      }
+    };
+
+    function setEssay1Step(step) {
+      const data = essay1Steps[step] || essay1Steps[1];
+      document.querySelectorAll('.stepper-controls [data-step]').forEach(function(btn) {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-step')) === step);
+      });
+      const tA3 = document.getElementById('e1-text-a3');
+      const tB3 = document.getElementById('e1-text-b3');
+      const cDis = document.getElementById('e1-disembodied-copy');
+      const cEna = document.getElementById('e1-enactive-copy');
+      if (tA3) tA3.textContent = data.a3;
+      if (tB3) tB3.textContent = data.b3;
+      if (cDis) cDis.textContent = data.dis;
+      if (cEna) cEna.textContent = data.ena;
+    }
+
+    // =========================================================================
+    // 6. ESSAY 02 VR PRESENCE & COGNITIVE LOAD SIMULATOR
+    // =========================================================================
+    function updateVRSim() {
+      const latEl = document.getElementById('vr-latency');
+      const affEl = document.getElementById('vr-affordance');
+      const cluEl = document.getElementById('vr-clutter');
+      if (!latEl || !affEl || !cluEl) return;
+
+      const lat = Number(latEl.value);
+      const aff = Number(affEl.value);
+      const clu = Number(cluEl.value);
+
+      const latVal = document.getElementById('vr-latency-val');
+      const affVal = document.getElementById('vr-affordance-val');
+      const cluVal = document.getElementById('vr-clutter-val');
+      if (latVal) latVal.textContent = `${lat} ms`;
+      if (affVal) affVal.textContent = `${aff}%`;
+      if (cluVal) cluVal.textContent = `${clu}%`;
+
+      // Compute Presence and Cognitive Load
+      const latencyPenalty = Math.max(0, (lat - 10) * 1.15);
+      const presence = Math.round(Math.max(5, Math.min(99, aff * 0.65 + (100 - clu) * 0.25 + 15 - latencyPenalty)));
+      const load = Math.round(Math.max(8, Math.min(98, clu * 0.6 + (100 - aff) * 0.3 + latencyPenalty * 0.45)));
+
+      const pScore = document.getElementById('vr-presence-score');
+      const lScore = document.getElementById('vr-load-score');
+      const modeLbl = document.getElementById('vr-mode-label');
+      const badge = document.getElementById('vr-state-badge');
+
+      if (pScore) pScore.textContent = `${presence}%`;
+      if (lScore) lScore.textContent = `${load}%`;
+
+      let modeText = 'Ready-to-Hand';
+      let badgeText = 'HABITABLE FLOW';
+      if (presence < 45 || lat > 34) {
+        modeText = 'Coupling Broken';
+        badgeText = 'PRESENCE BREAK';
+      } else if (load > 62) {
+        modeText = 'Overloaded Attention';
+        badgeText = 'HIGH COGNITIVE FRICTION';
+      }
+      if (modeLbl) modeLbl.textContent = modeText;
+      if (badge) badge.textContent = badgeText;
+
+      drawVRCanvas(lat, aff, clu, presence, load);
+    }
+
+    function drawVRCanvas(lat, aff, clu, presence, load) {
+      const canvas = document.getElementById('vr-canvas');
+      if (!canvas) return;
+      const w = canvas.clientWidth || 500;
+      const h = canvas.clientHeight || 280;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const bg = getCssToken('--plate-dark', '#0e171f');
+      const ink = getCssToken('--plate-dark-ink', '#f5f2eb');
+      const muted = getCssToken('--plate-dark-muted', '#9eb0bc');
+      const gold = getCssToken('--primary-container', '#f2b705');
+      const pine = getCssToken('--data-3', '#2b6e52');
+      const brick = getCssToken('--data-4', '#b84a39');
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Latency ghosting effect on virtual horizon object
+      const ghostShift = Math.max(0, (lat - 8) * 0.65);
+      const cx = w * 0.5;
+      const cy = h * 0.54;
+
+      // Ground plane perspective
+      ctx.strokeStyle = muted;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 1;
+      for (let i = -5; i <= 5; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 35);
+        ctx.lineTo(cx + i * 75, h);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Ghosted lagging frame when latency is high
+      if (ghostShift > 2) {
+        ctx.strokeStyle = brick;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cx - 55 - ghostShift, cy - 40, 110, 80);
+        ctx.globalAlpha = 1;
+      }
+
+      // Main spatial object (affordance clarity controls crispness & grasp cue)
+      ctx.strokeStyle = presence >= 65 ? pine : (presence >= 45 ? gold : brick);
+      ctx.lineWidth = 1 + (aff / 50);
+      ctx.strokeRect(cx - 55, cy - 40, 110, 80);
+
+      // Affordance handle / grasp highlight
+      ctx.fillStyle = gold;
+      ctx.globalAlpha = aff / 100;
+      ctx.beginPath();
+      ctx.arc(cx + 55, cy, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // Floating HUD Clutter Panels
+      const panelCount = Math.round((clu / 100) * 10);
+      ctx.fillStyle = ink;
+      for (let i = 0; i < panelCount; i++) {
+        const px = 22 + (i % 5) * ((w - 110) / 4);
+        const py = i < 5 ? 24 : h - 54;
+        ctx.globalAlpha = 0.22;
+        ctx.fillRect(px, py, 72, 26);
+        ctx.globalAlpha = 0.7;
+        ctx.strokeStyle = brick;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(px, py, 72, 26);
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = ink;
+      ctx.font = '500 11px "Geist Mono", monospace';
+      ctx.fillText(`VISUOMOTOR SYNC: ${lat}ms`, 18, h - 14);
+      ctx.fillText(`NOISE PANELS: ${panelCount}`, w - 135, h - 14);
+    }
+
+    // =========================================================================
+    // 7. ESSAY 03 HUMAN-AI INTERACTION PARADIGM MATRIX
+    // =========================================================================
+    const haiDomains = {
+      creative: {
+        badge: `SPATIAL & CREATIVE WORK`,
+        kicker: `CASE: SPATIAL DESIGN & PROTOTYPING`,
+        summary: `Instead of pausing sculpture or layout to type “rotate the northern light rig 15 degrees and soften shadow falloff,” a situated partner tracks gaze target and hand gesture, offering a subtle tactile preview directly in space.`,
+        r1a: `User must serialize scene state into text`,
+        r1b: `Shared perceptual & spatial workspace`,
+        r2a: `High (task-switching penalty)`,
+        r2b: `Low (continuous embodied flow)`,
+        r3a: `Present-at-hand (demands focus)`,
+        r3b: `Ready-to-hand (transparent extension)`,
+        r4a: `Binary accept / regenerate`,
+        r4b: `Continuous micro-steering`
+      },
+      clinical: {
+        badge: `HIGH-STAKES DECISION SUPPORT`,
+        kicker: `CASE: CLINICAL & FIELD TRIAGE`,
+        summary: `Under time pressure, forcing practitioners to read multi-paragraph AI rationales spikes cognitive load. A 4E-aligned system highlights anomalous vitals at the periphery of attention only when ecological thresholds shift.`,
+        r1a: `Manual copy-paste of patient context`,
+        r1b: `Live environmental telemetry coupling`,
+        r2a: `High (reading & verification burden)`,
+        r2b: `Low (peripheral salience cues)`,
+        r3a: `Interruptive dialog box`,
+        r3b: `Calm ambient scaffolding`,
+        r4a: `Slow query-wait cycle`,
+        r4b: `Immediate situational calibration`
+      },
+      assistive: {
+        badge: `ACCESSIBLE ASSISTIVE TECH`,
+        kicker: `CASE: EVERYDAY COGNITIVE PROSTHETICS`,
+        summary: `Just as a blind person’s cane translates terrain directly into tactile rhythm, next-generation assistive AI translates environmental hazards or social cues into gentle haptic or spatial audio pulses—becoming part of perception itself.`,
+        r1a: `Verbal Q&A in noisy environments`,
+        r1b: `Direct haptic & spatial cues`,
+        r2a: `High (verbal comprehension lag)`,
+        r2b: `Low (pre-reflective bodily cue)`,
+        r3a: `External oracle / device`,
+        r3b: `Extended sensory boundary`,
+        r4a: `Discrete command prompts`,
+        r4b: `Sub-second environmental coupling`
+      }
+    };
+
+    function setHAIDomain(domain) {
+      const d = haiDomains[domain] || haiDomains.creative;
+      document.querySelectorAll('[data-domain]').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-domain') === domain);
+      });
+
+      const ids = {
+        'hai-domain-badge': d.badge,
+        'hai-context-kicker': d.kicker,
+        'hai-context-summary': d.summary,
+        'hai-r1-a': d.r1a,
+        'hai-r1-b': d.r1b,
+        'hai-r2-a': d.r2a,
+        'hai-r2-b': d.r2b,
+        'hai-r3-a': d.r3a,
+        'hai-r3-b': d.r3b,
+        'hai-r4-a': d.r4a,
+        'hai-r4-b': d.r4b
+      };
+      Object.keys(ids).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = ids[id];
+      });
+    }
+
+    // =========================================================================
+    // 8. COLLABORATION FORM HANDLER (INLINE VALIDATION & COPY BRIEF)
+    // =========================================================================
+    function showCollabStatus(type, msg) {
+      const status = document.getElementById('collab-status');
+      if (!status) return;
+      status.className = `form-status visible ${type}`;
+      status.textContent = msg;
+    }
+
+    function handleCollabSubmit(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('collab-name');
+      const emailEl = document.getElementById('collab-email');
+      const trackEl = document.getElementById('collab-track');
+      const msgEl = document.getElementById('collab-message');
+
+      const name = nameEl ? nameEl.value.trim() : '';
+      const email = emailEl ? emailEl.value.trim() : '';
+      const track = trackEl ? trackEl.value : '';
+      const msg = msgEl ? msgEl.value.trim() : '';
+
+      if (name.length < 2) {
+        showCollabStatus('error', 'Please enter your name so Reyhaneh knows who is reaching out.');
+        if (nameEl) nameEl.focus();
+        return;
+      }
+      if (email.length < 3) {
+        showCollabStatus('error', 'Please include an email address or handle for follow-up correspondence.');
+        if (emailEl) emailEl.focus();
+        return;
+      }
+      if (msg.length < 15) {
+        showCollabStatus('error', 'Please share a brief note (at least 15 characters) describing your research question or collaboration idea.');
+        if (msgEl) msgEl.focus();
+        return;
+      }
+
+      showCollabStatus(
+        'success',
+        `Inquiry brief prepared for ${name} (${track}). Use “Copy Formatted Note” to transfer this structured brief directly into your email client.`
+      );
+    }
+
+    function copyCollabBrief() {
+      const nameEl = document.getElementById('collab-name');
+      const emailEl = document.getElementById('collab-email');
+      const trackEl = document.getElementById('collab-track');
+      const msgEl = document.getElementById('collab-message');
+
+      const name = (nameEl && nameEl.value.trim()) || 'Colleague';
+      const email = (emailEl && emailEl.value.trim()) || 'Not provided';
+      const track = (trackEl && trackEl.value) || '4E Cognition Exchange';
+      const msg = (msgEl && msgEl.value.trim()) || 'Interested in discussing 4E Cognition, AI, VR, and Human-AI Interaction.';
+
+      const formatted = `To: Reyhaneh Arjmandi\nTopic: ${track}\nFrom: ${name} (${email})\n\nNote:\n${msg}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(formatted).then(function() {
+          showCollabStatus('success', 'Formatted collaboration note copied to clipboard.');
+        }).catch(function() {
+          showCollabStatus('success', 'Brief ready. Select and copy the text in your form fields if clipboard permission is restricted.');
+        });
+      } else {
+        showCollabStatus('success', 'Brief prepared for manual copy in this sandboxed viewer.');
+      }
+    }
+
+    // =========================================================================
+    // 9. STUDIO-LIT EDITORIAL VISUAL TRIPTYCH (PROCEDURAL PHOTOGRAPHIC PLATES)
+    // =========================================================================
+    function renderVisualTriptych() {
+      const dark = getCssToken('--plate-dark', '#0e171f');
+      const mid = getCssToken('--plate-dark-mid', '#162634');
+      const ink = getCssToken('--plate-dark-ink', '#f5f2eb');
+      const muted = getCssToken('--plate-dark-muted', '#9eb0bc');
+      const gold = getCssToken('--primary-container', '#f2b705');
+      const slate = getCssToken('--secondary', '#1f4e5f');
+      const pine = getCssToken('--data-3', '#2b6e52');
+
+      function prepCanvas(id) {
+        const c = document.getElementById(id);
+        if (!c) return null;
+        const w = c.clientWidth || 360;
+        const h = c.clientHeight || 270;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = w * dpr;
+        c.height = h * dpr;
+        const ctx = c.getContext('2d');
+        if (!ctx) return null;
+        ctx.scale(dpr, dpr);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      // Plate 02: Embodied Movement (Long-exposure kinetic studio lighting study)
+      const p1 = prepCanvas('triptych-embodied');
+      if (p1) {
+        const { ctx, w, h } = p1;
+        const grad = ctx.createRadialGradient(w * 0.62, h * 0.42, 12, w * 0.5, h * 0.5, w * 0.78);
+        grad.addColorStop(0, slate);
+        grad.addColorStop(0.55, mid);
+        grad.addColorStop(1, dark);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Studio bokeh highlights
+        const bokeh1 = [[0.18, 0.25, 22, 0.14], [0.82, 0.3, 32, 0.16], [0.74, 0.76, 18, 0.12]];
+        bokeh1.forEach(function(b) {
+          ctx.beginPath();
+          ctx.arc(w * b[0], h * b[1], b[2], 0, Math.PI * 2);
+          ctx.fillStyle = gold;
+          ctx.globalAlpha = b[3];
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        // Motion-capture light trails
+        for (let i = 0; i < 5; i++) {
+          ctx.beginPath();
+          ctx.moveTo(w * 0.12, h * (0.76 - i * 0.04));
+          ctx.bezierCurveTo(w * 0.38, h * (0.35 + i * 0.03), w * 0.56, h * (0.28 + i * 0.05), w * 0.88, h * (0.48 - i * 0.05));
+          ctx.strokeStyle = i === 2 ? gold : ink;
+          ctx.globalAlpha = i === 2 ? 0.85 : 0.22;
+          ctx.lineWidth = i === 2 ? 2.4 : 1.2;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Rim-lit kinetic human silhouette
+        ctx.fillStyle = dark;
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(w * 0.52, h * 0.34, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.52, h * 0.41);
+        ctx.quadraticCurveTo(w * 0.58, h * 0.56, w * 0.48, h * 0.76);
+        ctx.lineTo(w * 0.38, h * 0.92);
+        ctx.moveTo(w * 0.53, h * 0.56);
+        ctx.lineTo(w * 0.68, h * 0.88);
+        ctx.moveTo(w * 0.52, h * 0.44);
+        ctx.quadraticCurveTo(w * 0.67, h * 0.38, w * 0.76, h * 0.31);
+        ctx.moveTo(w * 0.5, h * 0.45);
+        ctx.quadraticCurveTo(w * 0.36, h * 0.52, w * 0.29, h * 0.44);
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      // Plate 03: VR & Spatial Computing (Headset profile + luminous spatial horizon)
+      const p2 = prepCanvas('triptych-vr');
+      if (p2) {
+        const { ctx, w, h } = p2;
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, dark);
+        grad.addColorStop(0.55, mid);
+        grad.addColorStop(1, slate);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Projected spatial wireframe planes
+        ctx.strokeStyle = muted;
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 6; i++) {
+          const x = w * (0.48 + i * 0.08);
+          const pad = 26 + i * 10;
+          ctx.strokeRect(x, pad, w * 0.34, h - pad * 2);
+        }
+        ctx.globalAlpha = 1;
+
+        // Luminous volumetric beam
+        const beam = ctx.createLinearGradient(w * 0.38, h * 0.44, w * 0.95, h * 0.44);
+        beam.addColorStop(0, gold);
+        beam.addColorStop(1, 'transparent');
+        ctx.fillStyle = beam;
+        ctx.globalAlpha = 0.22;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.38, h * 0.41);
+        ctx.lineTo(w * 0.96, h * 0.2);
+        ctx.lineTo(w * 0.96, h * 0.72);
+        ctx.lineTo(w * 0.38, h * 0.49);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Profile silhouette wearing spatial visor
+        ctx.fillStyle = dark;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(w * 0.31, h * 0.47, 36, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Visor band with gold rim reflection
+        ctx.fillStyle = mid;
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(w * 0.24, h * 0.39, 44, 20, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Shoulders silhouette
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, h);
+        ctx.quadraticCurveTo(w * 0.29, h * 0.65, w * 0.46, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Plate 04: Human-AI Partnership (Calm hand & ambient wave coupling)
+      const p3 = prepCanvas('triptych-hai');
+      if (p3) {
+        const { ctx, w, h } = p3;
+        const grad = ctx.createRadialGradient(w * 0.52, h * 0.48, 10, w * 0.5, h * 0.5, w * 0.78);
+        grad.addColorStop(0, pine);
+        grad.addColorStop(0.5, mid);
+        grad.addColorStop(1, dark);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ambient coupled harmonic field
+        for (let row = 0; row < 7; row++) {
+          ctx.beginPath();
+          const baseY = h * (0.28 + row * 0.08);
+          for (let x = 0; x <= w; x += 8) {
+            const dy = Math.sin(x * 0.032 + row * 0.6) * (10 + row * 1.4);
+            if (x === 0) ctx.moveTo(x, baseY + dy);
+            else ctx.lineTo(x, baseY + dy);
+          }
+          ctx.strokeStyle = row === 3 ? gold : ink;
+          ctx.globalAlpha = row === 3 ? 0.75 : 0.2;
+          ctx.lineWidth = row === 3 ? 2 : 1;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Subtle focal ring at meeting point
+        ctx.beginPath();
+        ctx.arc(w * 0.52, h * 0.52, 26, 0, Math.PI * 2);
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(w * 0.52, h * 0.52, 5, 0, Math.PI * 2);
+        ctx.fillStyle = gold;
+        ctx.fill();
+
+        // Stylized reaching hand & adaptive node curve
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.16, h * 0.88);
+        ctx.quadraticCurveTo(w * 0.34, h * 0.62, w * 0.49, h * 0.53);
+        ctx.stroke();
+
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.84, h * 0.24);
+        ctx.quadraticCurveTo(w * 0.66, h * 0.42, w * 0.55, h * 0.51);
+        ctx.stroke();
+      }
+    }
+  </script>
+</body>
+</html>
