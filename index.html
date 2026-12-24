@@ -1656,6 +1656,8 @@
           <span class="index-num">CORRESPONDENCE &amp; INQUIRY BRIEF</span>
           <h3 class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Start a Conversation With Reyhaneh Arjmandi</h3>
 
+          <p style="margin-bottom:var(--space-md);">Email <a href="mailto:Reyhaneh.a1377@yahoo.com">Reyhaneh.a1377@yahoo.com</a> directly, or complete the form below to open a prefilled email draft. You will need to press Send in your email app.</p>
+
           <form id="collab-form" onsubmit="handleCollabSubmit(event)" novalidate>
             <div class="form-row-2">
               <div class="form-field">
@@ -1686,7 +1688,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
               <button type="submit" class="btn btn-primary">
                 <i data-lucide="send" aria-hidden="true" style="width:16px;height:16px;"></i>
-                Prepare Inquiry Brief
+                Open Email to Send
               </button>
               <button type="button" class="btn btn-secondary" onclick="copyCollabBrief()">
                 <i data-lucide="copy" aria-hidden="true" style="width:16px;height:16px;"></i>
@@ -2593,10 +2595,11 @@
         return;
       }
 
-      showCollabStatus(
-        'success',
-        `Inquiry brief prepared for ${name} (${track}). Use “Copy Formatted Note” to transfer this structured brief directly into your email client.`
-      );
+      const subject = `Collaboration inquiry: ${track}`;
+      const body = `Dear Reyhaneh,\r\n\r\n${msg}\r\n\r\nBest regards,\r\n${name}\r\nContact: ${email}`;
+      const href = 'mailto:Reyhaneh.a1377@yahoo.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      showCollabStatus('success', 'Your email draft is ready. Press Send in your email app. If it did not open, use Copy Formatted Note and email the address above.');
+      window.location.href = href;
     }
 
     function copyCollabBrief() {
@@ -2610,7 +2613,7 @@
       const track = (trackEl && trackEl.value) || '4E Cognition Exchange';
       const msg = (msgEl && msgEl.value.trim()) || 'Interested in discussing 4E Cognition, AI, VR, and Human-AI Interaction.';
 
-      const formatted = `To: Reyhaneh Arjmandi\nTopic: ${track}\nFrom: ${name} (${email})\n\nNote:\n${msg}`;
+      const formatted = `To: Reyhaneh.a1377@yahoo.com\nTopic: ${track}\nFrom: ${name} (${email})\n\nNote:\n${msg}`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(formatted).then(function() {
