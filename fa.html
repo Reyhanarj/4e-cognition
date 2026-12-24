@@ -1055,6 +1055,15 @@ html[dir="rtl"] .contrast-stage,html[dir="rtl"] #sound-stage,html[dir="rtl"] inp
 html[dir="rtl"] svg text {unicode-bidi:plaintext;}
 html[dir="rtl"] #references a {direction:ltr; unicode-bidi:isolate;}
 html[dir="rtl"] [type=email] {direction:ltr;text-align:left;}
+
+    /* User-selected research portraits; responsive framing preserves the original photograph. */
+    .hero-identity-header { display:grid; grid-template-columns:minmax(0,1fr) clamp(94px,12vw,158px); gap:clamp(.8rem,2.2vw,1.6rem); align-items:center; margin-bottom:var(--space-sm); }
+    .hero-identity-header .display-title { font-size:clamp(2.3rem,4.6vw,4.65rem); overflow-wrap:normal; }
+    .hero-portrait { margin:0; aspect-ratio:4/5; overflow:hidden; border:1px solid var(--outline-variant); border-radius:var(--rounded-lg); background:var(--surface-container); box-shadow:0 10px 24px #12222d18; }
+    .hero-portrait img { display:block; height:100%; width:100%; object-fit:cover; object-position:50% 68%; transform:scale(1.28); transform-origin:49% 68%; }
+    .about-portrait { margin:0; aspect-ratio:5/4; overflow:hidden; border:1px solid var(--outline-variant); border-radius:var(--rounded-lg); background:var(--surface-container-low); }
+    .about-portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 36%; }
+    @media (max-width:540px) { .hero-identity-header { grid-template-columns:minmax(0,1fr) 96px; gap:.75rem; } .hero-identity-header .display-title { font-size:clamp(1.94rem,7.4vw,2.8rem); } .about-portrait { max-width:24rem; } }
 </style></head>
 <body>
   <div class="reading-track" aria-hidden="true"><div id="reading-progress"></div></div>
@@ -1089,8 +1098,8 @@ html[dir="rtl"] [type=email] {direction:ltr;text-align:left;}
     <section id="vision" aria-labelledby="hero-heading">
       <div class="hero-grid">
         <div>
-          <span class="index-num">هویت پژوهشی · علوم شناختی و فلسفه ذهن</span>
-          <h1 id="hero-heading" class="display-title" style="margin-top: var(--space-xs);">ریحانه ارجمندی</h1>
+          <div class="hero-identity-header"><div><span class="index-num">هویت پژوهشی · علوم شناختی و فلسفه ذهن</span>
+          <h1 id="hero-heading" class="display-title" style="margin-top: var(--space-xs);">ریحانه ارجمندی</h1></div><figure class="hero-portrait"><img src="portrait-main.jpg" alt="ریحانه ارجمندی در فضای سبز با روسری فیروزه‌ای" width="959" height="1022" fetchpriority="high" decoding="async"></figure></div>
           <p class="standfirst">
             پیوند دادن شناخت 4E و فلسفه ذهن با معماری هوش مصنوعی، واقعیت مجازی و تعامل انسان و هوش مصنوعی.
           </p>
@@ -1187,7 +1196,7 @@ html[dir="rtl"] [type=email] {direction:ltr;text-align:left;}
           </div>
         </div>
         <aside class="identity-card" aria-label="نمایه دانشگاهی">
-          <div class="identity-monogram" aria-label="نشان اختصاری ریحانه ارجمندی">RA</div>
+          <figure class="about-portrait"><img src="portrait-about.jpg" alt="ریحانه ارجمندی با روسری طرح‌دار در محیط دانشگاهی" width="640" height="1345" loading="lazy" decoding="async"></figure>
           <dl>
             <dt>۲۰۲۳ · کارشناسی ارشد فلسفه</dt><dd>دانشگاه گلاسگو، اسکاتلند</dd>
             <dt>۲۰۲۰ · کارشناسی روان‌شناسی</dt><dd>مدرک کارشناسی</dd>
